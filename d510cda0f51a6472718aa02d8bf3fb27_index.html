@@ -1,0 +1,136 @@
+ŞB<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Core 26 - Educational Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page active">
+        <div class="welcome-content">
+            <h1>Welcome to Common Core 26</h1>
+            
+            <div class="language-switcher">
+                <button onclick="switchLanguage('en')" class="lang-btn active">English</button>
+                <button onclick="switchLanguage('fr')" class="lang-btn">FranÃ§ais</button>
+                <button onclick="switchLanguage('ar')" class="lang-btn">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</button>
+            </div>
+            
+            <div class="language-section">
+                <div class="lang-content" data-lang="en">
+                    <p>This website offers lessons, exercises, and a community for students. It allows students to upload and share their work.</p>
+                    <p><strong>Made by a student for students.</strong></p>
+                </div>
+                <div class="lang-content" data-lang="fr">
+                    <p>Ce site offre des leÃ§ons, des exercices et une communautÃ© pour les Ã©tudiants. Il permet aux Ã©tudiants de partager leur travail.</p>
+                    <p><strong>CrÃ©Ã© par un Ã©tudiant pour les Ã©tudiants.</strong></p>
+                </div>
+                <div class="lang-content" data-lang="ar">
+                    <p>Ù‡Ø°Ø§ Ø§Ù„Ù…ÙˆÙ‚Ø¹ ÙŠÙ‚Ø¯Ù… Ø§Ù„Ø¯Ø±ÙˆØ³ ÙˆØ§Ù„ØªÙ…Ø§Ø±ÙŠÙ† ÙˆÙ…Ø¬ØªÙ…Ø¹Ù‹Ø§ Ù„Ù„Ø·Ù„Ø§Ø¨. ÙŠØ³Ù…Ø­ Ù„Ù„Ø·Ù„Ø§Ø¨ Ø¨Ù…Ø´Ø§Ø±ÙƒØ© Ø£Ø¹Ù…Ø§Ù„Ù‡Ù….</p>
+                    <p><strong>ØªÙ… Ø¥Ù†Ø´Ø§Ø¤Ù‡ Ù…Ù† Ø·Ø§Ù„Ø¨ Ù„Ù„Ø·Ù„Ø§Ø¨.</strong></p>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>ğŸ“§ Gmail: [Your Gmail Address]</p>
+                <p>ğŸ“± Instagram: [Your Instagram Handle]</p>
+            </div>
+            
+            <button class="register-btn" onclick="showRegistration()">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="registration-page" class="page">
+        <div class="registration-container">
+            <form id="registration-form">
+                <h2>Join Common Core 26</h2>
+                <p>Please provide your information to get started</p>
+                <input type="text" id="name" placeholder="Your Full Name" required>
+                <input type="text" id="city" placeholder="Your City" required>
+                <button type="submit">Register</button>
+                <button type="button" onclick="showWelcome()">Back to Welcome</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="page">
+        <!-- Sidebar Toggle Button -->
+        <button class="sidebar-toggle" onclick="toggleSidebar()">â˜°</button>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Common Core 26</h3>
+                <div class="user-greeting">Hello, <span id="user-name">User</span>!</div>
+            </div>
+            <nav class="sidebar-nav">
+                <button onclick="showSchedule()" class="nav-btn">ğŸ“… My Schedule</button>
+                <hr>
+                <h4>Subjects</h4>
+                <button onclick="showSubject('math')" class="nav-btn">ğŸ“ Math</button>
+                <button onclick="showSubject('physics')" class="nav-btn">âš—ï¸ Physics/Chemistry</button>
+                <button onclick="showSubject('svt')" class="nav-btn">ğŸ§¬ SVT</button>
+                <button onclick="showSubject('french')" class="nav-btn">ğŸ‡«ğŸ‡· FranÃ§ais</button>
+                <button onclick="showSubject('arabic')" class="nav-btn">ğŸ‡¸ğŸ‡¦ Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</button>
+                <button onclick="showSubject('philosophy')" class="nav-btn">ğŸ¤” Philosophy</button>
+                <button onclick="showSubject('history')" class="nav-btn">ğŸ›ï¸ History/Geography</button>
+                <button onclick="showSubject('islamic')" class="nav-btn">â˜ªï¸ Islamic Education</button>
+                <hr>
+                <button onclick="showExercises()" class="nav-btn">ğŸ“ Exercises</button>
+                <button onclick="showComments()" class="nav-btn">ğŸ’¬ Comments</button>
+            </nav>
+        </div>
+        
+        <div class="main-content" id="main-content">
+            <!-- Default Schedule View -->
+            <div id="schedule-view" class="content-section active">
+                <h2>My Weekly Schedule</h2>
+                <div class="schedule-table">
+                    <table id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>8:00 AM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>9:00 AM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>10:00 AM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>11:00 AM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>12:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>2:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>3:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>4:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>5:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>6:00 PM</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button onclick="saveSchedule()" class="save-btn">Save Schedule</button>
+            </div>
+            
+            <!-- Dynamic Content Area -->
+            <div id="content-area" class="content-section"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+¯ *cascade08¯£*cascade08£§ *cascade08§¯*cascade08¯Î *cascade08Î×*cascade08×ã
+ *cascade08ã
+ë
+*cascade08ë
+— *cascade08— *cascade08 ¹ *cascade08¹Á*cascade08Áî *cascade08î÷*cascade08÷¦ *cascade08¦³*cascade08³ë *cascade08ëí*cascade08íõ *cascade08õ¤*cascade08¤± *cascade08±¹*cascade08¹Ò *cascade08Ò×*cascade08×ñ *cascade08ñø*cascade08ø *cascade08ª*cascade08ª² *cascade08²Ç*cascade08Çë *cascade08ëœ*cascade08œÅ *cascade08ÅÉ*cascade08ÉÍ *cascade08Íû*cascade08ûü *cascade08üı*cascade08ış *cascade08ş”*cascade08”• *cascade08•*cascade08 *cascade08£*cascade08£¤ *cascade08¤§*cascade08§© *cascade08©ª*cascade08ª¬ *cascade08¬°*cascade08°ë *cascade08ëğ*cascade08ğ€ *cascade08€‚*cascade08‚ *cascade08*cascade08Û *cascade08Ûß*cascade08ßõ *cascade08õ€*cascade08€ *cascade08˜*cascade08˜™ *cascade08™±*cascade08±² *cascade08²Ê*cascade08ÊË *cascade08ËÔ*cascade08ÔŞ *cascade08Şà*cascade08àè *cascade08èê*cascade08êğ *cascade08ğÿ*cascade08ÿØ *cascade08ØŞ*cascade08Şß *cascade08ß„B*cascade08„BŞB *cascade082wfile:///c:/Users/bella/Documents/Custom%20Office%20Templates/CascadeProjects/windsurf-project/common-core-26/index.html
